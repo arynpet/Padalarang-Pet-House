@@ -25,12 +25,12 @@ Aplikasi ini memiliki fitur CRUD:
 4.  Klik tab **Import**, pilih file `database.sql` yang ada di folder proyek ini, lalu klik **Go**.
 
 ### 2. Konfigurasi Proyek
-1.  Salin folder proyek ini ke dalam folder `htdocs` di dalam instalasi XAMPP Anda (biasanya `C:\xampp\htdocs\padalarang-pet`).
+1.  Salin folder proyek ini ke dalam folder `htdocs` di dalam instalasi XAMPP Anda (biasanya `C:\xampp\htdocs\padalarang-pet-house`).
 2.  Buka file `koneksi.php` dan pastikan konfigurasi sesuai dengan XAMPP Anda (default: user `root`, password kosong).
 
 ### 3. Menjalankan di Browser
 1.  Buka browser (Chrome/Firefox/Edge).
-2.  Akses alamat: `http://localhost/padalarang-pet/`
+2.  Akses alamat: `http://localhost/padalarang-pet-house/`
 3.  Aplikasi siap digunakan.
 
 ### Catatan Penting
