@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$db   = "padalarang_pet_shop";
+$db   = "padalarang_pet_house";
 
 $koneksi = mysqli_connect($host, $user, $pass, $db);
 

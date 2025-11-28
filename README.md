@@ -14,13 +14,14 @@ Aplikasi ini memiliki fitur CRUD:
 2.  **Read:** Menampilkan daftar hewan dalam tabel.
 3.  **Update:** Mengedit informasi hewan yang sudah ada.
 4.  **Delete:** Menghapus data hewan yang tidak diperlukan.
+5.  **Search:** Mencari data hewan secara real-time berdasarkan nama atau jenis hewan.
 
 ## Cara Menjalankan Aplikasi
 
 ### 1. Persiapan Database
 1.  Buka aplikasi **XAMPP** dan jalankan modul **Apache** dan **MySQL**.
 2.  Buka browser dan akses `http://localhost/phpmyadmin`.
-3.  Buat database baru dengan nama `padalarang_pet_shop`.
+3.  Buat database baru dengan nama `padalarang_pet_house`.
 4.  Klik tab **Import**, pilih file `database.sql` yang ada di folder proyek ini, lalu klik **Go**.
 
 ### 2. Konfigurasi Proyek

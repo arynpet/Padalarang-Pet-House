@@ -7,25 +7,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $umur = $_POST['umur'];
     $ket = $_POST['keterangan'];
 
-    // --- Logika Upload Gambar ---
     $gambar = null; 
     
-    // Cek apakah user mengupload file dan tidak error
     if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === 0) {
         $target_dir = "uploads/";
         $file_name = $_FILES['gambar']['name'];
         $file_tmp = $_FILES['gambar']['tmp_name'];
         
-        // Buat nama file unik agar tidak menimpa file lain (timestamp + nama asli)
         $new_file_name = time() . '_' . $file_name;
         
-        // Pindahkan file dari penyimpanan sementara ke folder uploads
         if (move_uploaded_file($file_tmp, $target_dir . $new_file_name)) {
             $gambar = $new_file_name;
         }
     }
     
-    // Query INSERT sekarang menyertakan kolom 'gambar'
     $stmt = $koneksi->prepare("INSERT INTO hewan (nama_hewan, jenis_hewan, umur, keterangan, gambar) VALUES (?, ?, ?, ?, ?)");
     $stmt->bind_param("sssss", $nama, $jenis, $umur, $ket, $gambar);
 

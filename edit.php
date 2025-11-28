@@ -2,7 +2,6 @@
 require 'koneksi.php';
 $id = $_GET['id'];
 
-// Ambil data lama
 $stmt = $koneksi->prepare("SELECT * FROM hewan WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
@@ -14,25 +13,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $umur = $_POST['umur'];
     $ket = $_POST['keterangan'];
     
-    // Ambil nama gambar lama dari database
     $gambar_db = $data['gambar'];
 
-    // --- Logika Cek Gambar Baru ---
     if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === 0) {
         $target_dir = "uploads/";
         $new_file_name = time() . '_' . $_FILES['gambar']['name'];
         
-        // Upload gambar baru
         if (move_uploaded_file($_FILES['gambar']['tmp_name'], $target_dir . $new_file_name)) {
-            // Hapus gambar lama fisik jika ada
             if ($gambar_db && file_exists($target_dir . $gambar_db)) {
                 unlink($target_dir . $gambar_db);
             }
-            // Update nama file untuk database
             $gambar_db = $new_file_name;
         }
     }
-    // ------------------------------
 
     $stmt_upd = $koneksi->prepare("UPDATE hewan SET nama_hewan=?, jenis_hewan=?, umur=?, keterangan=?, gambar=? WHERE id=?");
     $stmt_upd->bind_param("sssssi", $nama, $jenis, $umur, $ket, $gambar_db, $id);
